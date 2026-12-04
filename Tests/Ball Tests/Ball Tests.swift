@@ -15,19 +15,19 @@ extension `Ball Tests` {
         @Test func `Closed membership distinguishes interior boundary and exterior`() throws {
             let ball = Ball(center: 10, radius: try Magnitude(validating: 3))
             #expect(try ball.contains(12, using: distance))
-            #expect(try ball.containsInterior(12, using: distance))
+            #expect(try ball.contains(12, in: .interior, using: distance))
             #expect(try ball.contains(13, using: distance))
-            #expect(try ball.containsOnBoundary(13, using: distance))
-            #expect(try !ball.containsInterior(13, using: distance))
+            #expect(try ball.contains(13, in: .boundary, using: distance))
+            #expect(try !ball.contains(13, in: .interior, using: distance))
             #expect(try !ball.contains(14, using: distance))
-            #expect(try !ball.containsOnBoundary(14, using: distance))
+            #expect(try !ball.contains(14, in: .boundary, using: distance))
         }
 
         @Test func `Zero radius contains its center but has no strict interior`() throws {
             let ball = Ball(center: 2, radius: Magnitude<Int>.zero)
             #expect(try ball.contains(2, using: distance))
-            #expect(try ball.containsOnBoundary(2, using: distance))
-            #expect(try !ball.containsInterior(2, using: distance))
+            #expect(try ball.contains(2, in: .boundary, using: distance))
+            #expect(try !ball.contains(2, in: .interior, using: distance))
             #expect(try !ball.contains(3, using: distance))
         }
 
@@ -47,8 +47,8 @@ extension `Ball Tests` {
                 throw .unavailable
             }
             #expect(throws: Failure.unavailable) { try ball.contains(0, using: metric) }
-            #expect(throws: Failure.unavailable) { try ball.containsInterior(0, using: metric) }
-            #expect(throws: Failure.unavailable) { try ball.containsOnBoundary(0, using: metric) }
+            #expect(throws: Failure.unavailable) { try ball.contains(0, in: .interior, using: metric) }
+            #expect(throws: Failure.unavailable) { try ball.contains(0, in: .boundary, using: metric) }
         }
 
         @Test func `Tagged centers retain their frame in public call sites`() throws {

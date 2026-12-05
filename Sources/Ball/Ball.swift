@@ -1,6 +1,6 @@
 @_exported public import Magnitude
 
-public struct Ball<Point, Radius: Magnitude::Scalar> {
+public struct Ball<Point, Radius: Magnitude.Scalar> {
     public var center: Point
     public var radius: Magnitude<Radius>
 

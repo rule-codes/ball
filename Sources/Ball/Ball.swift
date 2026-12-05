@@ -1,5 +1,3 @@
-@_exported public import Magnitude
-
 public struct Ball<Point, Radius: Magnitude.Scalar> {
     public var center: Point
     public var radius: Magnitude<Radius>
@@ -18,18 +16,35 @@ extension Ball {
         try distance(center, point).value <= radius.value
     }
 
+    public func contains<Failure: Swift::Error>(
+        _ point: Point,
+        in region: Region,
+        using distance: (Point, Point) throws(Failure) -> Magnitude<Radius>
+    ) throws(Failure) -> Bool {
+        let length = try distance(center, point).value
+        switch region {
+        case .interior:
+            return length < radius.value
+
+        case .boundary:
+            return length == radius.value
+        }
+    }
+
+    @available(*, deprecated, message: "rewrite: contains($0, in: .interior, using: $1)")
     public func containsInterior<Failure: Swift::Error>(
         _ point: Point,
         using distance: (Point, Point) throws(Failure) -> Magnitude<Radius>
     ) throws(Failure) -> Bool {
-        try distance(center, point).value < radius.value
+        try contains(point, in: .interior, using: distance)
     }
 
+    @available(*, deprecated, message: "rewrite: contains($0, in: .boundary, using: $1)")
     public func containsOnBoundary<Failure: Swift::Error>(
         _ point: Point,
         using distance: (Point, Point) throws(Failure) -> Magnitude<Radius>
     ) throws(Failure) -> Bool {
-        try distance(center, point).value == radius.value
+        try contains(point, in: .boundary, using: distance)
     }
 }
 

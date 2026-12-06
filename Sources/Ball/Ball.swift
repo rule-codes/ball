@@ -30,22 +30,6 @@ extension Ball {
             return length == radius.value
         }
     }
-
-    @available(*, deprecated, message: "rewrite: contains($0, in: .interior, using: $1)")
-    public func containsInterior<Failure: Swift::Error>(
-        _ point: Point,
-        using distance: (Point, Point) throws(Failure) -> Magnitude<Radius>
-    ) throws(Failure) -> Bool {
-        try contains(point, in: .interior, using: distance)
-    }
-
-    @available(*, deprecated, message: "rewrite: contains($0, in: .boundary, using: $1)")
-    public func containsOnBoundary<Failure: Swift::Error>(
-        _ point: Point,
-        using distance: (Point, Point) throws(Failure) -> Magnitude<Radius>
-    ) throws(Failure) -> Bool {
-        try contains(point, in: .boundary, using: distance)
-    }
 }
 
 extension Ball: Equatable where Point: Equatable {}

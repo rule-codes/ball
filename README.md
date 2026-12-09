@@ -1,6 +1,6 @@
 # ball
 
-Use this package when you need a region of all points within a radius of a center, measured by a distance function you choose. That includes points that aren't coordinates, such as strings under a discrete metric. Start from `Ball<Point, Radius>`. If the region has different extents along different axes, use swift-ellipse. For an axis-aligned box in N dimensions, use swift-orthotope.
+Use this package when you need a region of all points within a radius of a center, measured by a distance function you choose. That includes points that aren't coordinates, such as strings under a discrete metric. Start from `Ball<Point, Radius>`. If the region has different extents along different axes, use ellipse. For an axis-aligned box in N dimensions, use orthotope.
 
 ## Laws
 

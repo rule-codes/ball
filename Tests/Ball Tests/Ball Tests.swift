@@ -23,6 +23,12 @@ extension `Ball Tests` {
             #expect(try !ball.contains(14, in: .boundary, using: distance))
         }
 
+        @Test func `A radius given as a value is validated`() throws {
+            let ball = try Ball(center: 10, radius: 3)
+            #expect(ball.radius.value == 3)
+            #expect(throws: Magnitude<Int>.Error.negative) { try Ball(center: 10, radius: -1) }
+        }
+
         @Test func `Zero radius contains its center but has no strict interior`() throws {
             let ball = Ball(center: 2, radius: Magnitude<Int>.zero)
             #expect(try ball.contains(2, using: distance))

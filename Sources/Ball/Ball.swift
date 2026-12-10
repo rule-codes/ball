@@ -1,10 +1,16 @@
-public struct Ball<Point, Radius: Magnitude.Scalar> {
+@frozen public struct Ball<Point, Radius: Magnitude.Scalar> {
     public var center: Point
     public var radius: Magnitude<Radius>
 
     public init(center: Point, radius: Magnitude<Radius>) {
         self.center = center
         self.radius = radius
+    }
+}
+
+extension Ball {
+    public init(center: Point, radius: Radius) throws(Magnitude<Radius>.Error) {
+        self.init(center: center, radius: try Magnitude(validating: radius))
     }
 }
 
@@ -29,6 +35,14 @@ extension Ball {
         case .boundary:
             return length == radius.value
         }
+    }
+}
+
+extension Ball {
+    public func map<Result, Failure: Swift::Error>(
+        _ transform: (Point) throws(Failure) -> Result
+    ) throws(Failure) -> Ball<Result, Radius> {
+        Ball<Result, Radius>(center: try transform(center), radius: radius)
     }
 }
 

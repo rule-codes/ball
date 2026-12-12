@@ -13,7 +13,7 @@
             }
             Self.record("Ball.init(center:radius:)", expected: 0) {
                 Benchmark.consume(Ball<Swift.Double, Swift.Double>(center: 1, radius: radius))
-                do { Benchmark.consume(try Ball<Swift.Double, Swift.Double>(center: 1, radius: 2)) } catch {}
+                do { Benchmark.consume(try Ball<Swift.Double, Swift.Double>(center: 1, radius: radius.value)) } catch {}
             }
             Self.record("Ball.contains(_:using:)", expected: 0) {
                 do { Benchmark.consume(try ball.contains(2, using: distance)) } catch {}

@@ -24,9 +24,16 @@ extension `Ball Tests` {
         }
 
         @Test func `A radius given as a value is validated`() throws {
-            let ball = try Ball(center: 10, radius: 3)
+            let three = 3
+            let ball = try Ball(center: 10, radius: three)
             #expect(ball.radius.value == 3)
-            #expect(throws: Magnitude<Int>.Error.negative) { try Ball(center: 10, radius: -1) }
+            let negative = -1
+            #expect(throws: Magnitude<Int>.Error.negative) { try Ball(center: 10, radius: negative) }
+        }
+
+        @Test func `A radius given as a literal needs no try`() {
+            let ball = Ball<Int, Int>(center: 10, radius: 3)
+            #expect(ball.radius.value == 3)
         }
 
         @Test func `Zero radius contains its center but has no strict interior`() throws {

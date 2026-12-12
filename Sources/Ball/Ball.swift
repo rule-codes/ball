@@ -9,6 +9,7 @@
 }
 
 extension Ball {
+    @_disfavoredOverload
     public init(center: Point, radius: Radius) throws(Magnitude<Radius>.Error) {
         self.init(center: center, radius: try Magnitude(validating: radius))
     }

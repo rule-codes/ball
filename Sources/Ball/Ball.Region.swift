@@ -1,5 +1,5 @@
 extension Ball {
-    @frozen public enum Region: Sendable, Hashable, CaseIterable {
+    @frozen public enum Region: Hashable, CaseIterable {
         case interior
         case boundary
     }

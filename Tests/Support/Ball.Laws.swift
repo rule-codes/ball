@@ -1,7 +1,6 @@
 public import Ball
 
 extension Ball {
-    @frozen
     public enum Laws {}
 }
 
